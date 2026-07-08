@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoopBox | Circular Reusable Packaging</title>
+  <meta name="description" content="LoopBox is a reusable, QR-tracked packaging system for campuses, cafés, local shops, and delivery partners." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/loopbox-favicon.png" />
+  <link rel="apple-touch-icon" href="assets/loopbox-favicon.png" />
+  <meta name="theme-color" content="#2f7d4f" />
+  <meta property="og:title" content="LoopBox | Circular Reusable Packaging" />
+  <meta property="og:description" content="Reusable QR-tracked packaging for campuses, cafés, local shops, and delivery partners." />
+  <meta property="og:image" content="assets/loopbox-logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="site-noise" aria-hidden="true"></div>
+  <div class="ambient-shape shape-one" aria-hidden="true"></div>
+  <div class="ambient-shape shape-two" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="#home" class="brand brand-image-only" aria-label="LoopBox home">
+        <img src="assets/loopbox-logo.png" alt="LoopBox logo" class="brand-logo brand-logo-real" />
+        <span class="sr-only">LoopBox</span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#qr-demo">QR Demo</a></li>
+        <li><a href="#comparison">Compare</a></li>
+        <li><a href="#pilot">Pilot</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <div class="toggle-group" aria-label="Website controls">
+          <label class="smart-toggle" title="Dark mode">
+            <input type="checkbox" id="themeToggle" />
+            <span class="toggle-ui"><span class="toggle-dot">☾</span></span>
+          </label>
+
+          <label class="smart-toggle" title="Video background">
+            <input type="checkbox" id="videoToggle" checked />
+            <span class="toggle-ui"><span class="toggle-dot">▶</span></span>
+          </label>
+        </div>
+
+        <a href="#contact" class="header-cta">Start Pilot</a>
+        <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true">
+        <video id="heroVideo" autoplay muted loop playsinline poster="assets/loopbox-poster.jpg">
+          <source src="assets/loopbox-bg.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="kicker">LoopBox · Circular delivery packaging system</p>
+          <div class="launch-badge" aria-label="Launch status">
+            <span class="live-dot"></span>
+            Campus pilot ready concept
+          </div>
+          <img src="assets/loopbox-logo.png" alt="LoopBox logo" class="hero-logo" />
+          <h1>Reusable packaging for a cleaner delivery future.</h1>
+          <p class="hero-text">
+            LoopBox helps campuses, cafés, local shops, and delivery partners replace single-use packaging with durable, QR-tracked boxes that are returned, cleaned, repaired, and reused.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#intro">Explore LoopBox</a>
+            <a class="btn btn-secondary" href="#flow">See How It Works</a>
+          </div>
+
+          <div class="trust-strip" aria-label="Core LoopBox features">
+            <span>QR-tracked</span>
+            <span>Deposit-return</span>
+            <span>Campus-first</span>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal">
+          <div class="motion-ring ring-one"></div>
+          <div class="motion-ring ring-two"></div>
+
+          <div class="product-card" id="productCard">
+            <div class="product-top">
+              <span>LoopBox</span>
+              <span class="qr-pattern" aria-label="QR code illustration"></span>
+            </div>
+            <div class="product-symbol">♻</div>
+            <div class="product-bottom">
+              <h3>Reusable Delivery Box</h3>
+              <p>Scan · Return · Clean · Reuse</p>
+            </div>
+          </div>
+
+          <div class="mini-note note-left">
+            <strong>Deposit returned</strong>
+            <span>Customers are rewarded for bringing boxes back.</span>
+          </div>
+
+          <div class="mini-note note-right">
+            <strong>Impact measured</strong>
+            <span>Reuse cycles and avoided waste are visible.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro-section" id="intro">
+      <div class="section-heading reveal">
+        <span class="section-label">Introduction</span>
+        <h2>LoopBox turns packaging from disposable waste into a circular asset.</h2>
+        <p>
+          Instead of using a new box, bag, or container for every order, LoopBox keeps packaging in circulation through a simple cycle: use, return, clean, repair, and reuse.
+        </p>
+      </div>
+
+      <div class="intro-layout">
+        <article class="intro-card large-card reveal">
+          <span class="card-icon">01</span>
+          <h3>What is LoopBox?</h3>
+          <p>
+            LoopBox is a reusable packaging startup for campus deliveries, cafés, local shops, and small delivery networks. It replaces disposable packaging with durable boxes that come back after each delivery.
+          </p>
+        </article>
+
+        <article class="intro-card reveal">
+          <span class="card-icon">02</span>
+          <h3>Why it matters</h3>
+          <p>
+            The main issue is not only disposal. The bigger problem is that packaging is designed to become waste too quickly.
+          </p>
+        </article>
+
+        <article class="intro-card reveal">
+          <span class="card-icon">03</span>
+          <h3>How it creates value</h3>
+          <p>
+            LoopBox gives partners clear data, reduces repeated packaging costs over time, and makes circular behaviour easier for users.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="section-heading reveal">
+        <span class="section-label">The problem</span>
+        <h2>Single-use delivery packaging creates waste every day.</h2>
+        <p>
+          Local deliveries and campus purchases still rely heavily on cardboard boxes, plastic bags, wrapping, and disposable containers that are used once and thrown away.
+        </p>
+      </div>
+
+      <div class="card-grid three-columns">
+        <article class="glass-card reveal">
+          <span class="card-number">01</span>
+          <h3>Disposable packaging dominates</h3>
+          <p>Most delivery packaging follows a one-way logic: produce, deliver, use once, and discard.</p>
+        </article>
+
+        <article class="glass-card reveal">
+          <span class="card-number">02</span>
+          <h3>Recycling is not enough</h3>
+          <p>Recyclable and compostable options still require production, transport, sorting, processing, and disposal.</p>
+        </article>
+
+        <article class="glass-card reveal">
+          <span class="card-number">03</span>
+          <h3>Impact proof is weak</h3>
+          <p>Many sustainable packaging claims do not show real reuse cycles, return rates, or avoided waste data.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section solution-band" id="solution">
+      <div class="split-grid">
+        <div class="split-copy reveal">
+          <span class="section-label">Our solution</span>
+          <h2>A QR-tracked deposit-return system for reusable packaging.</h2>
+          <p>
+            Customers receive their order in a LoopBox and pay a small deposit. After use, they return the box at a campus return point or partner shop and receive their deposit back.
+          </p>
+          <p>
+            Each returned box is cleaned, inspected, repaired if needed, and reused. Every cycle can be measured through QR tracking.
+          </p>
+          <a href="#impact" class="btn btn-primary">View Impact Data</a>
+        </div>
+
+        <div class="feature-board reveal">
+          <div class="feature-tile">
+            <span>Reusable</span>
+            <p>Built for repeated delivery cycles.</p>
+          </div>
+          <div class="feature-tile">
+            <span>Returnable</span>
+            <p>Deposit system supports return behaviour.</p>
+          </div>
+          <div class="feature-tile">
+            <span>QR-tracked</span>
+            <p>Each box can be scanned and monitored.</p>
+          </div>
+          <div class="feature-tile">
+            <span>Repairable</span>
+            <p>Minor damage can be fixed before replacement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section product-preview" id="products">
+      <div class="section-heading reveal">
+        <span class="section-label">Product preview</span>
+        <h2>Three LoopBox formats for different delivery needs.</h2>
+        <p>
+          A real reusable packaging system needs different box sizes. These sample product cards make the startup idea feel more concrete and ready for a campus pilot.
+        </p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-type-card reveal">
+          <div class="product-badge">Small</div>
+          <div class="product-illustration small-box">LB</div>
+          <h3>LoopBox Mini</h3>
+          <p>For snacks, bakery items, drinks, and small campus orders.</p>
+          <ul>
+            <li>Lightweight design</li>
+            <li>Fast return handling</li>
+            <li>Ideal for cafés</li>
+          </ul>
+          <button class="btn btn-quiet" data-box-type="LoopBox Mini" data-box-id="LBX-1024" data-reuse="18">Preview QR Data</button>
+        </article>
+
+        <article class="product-type-card featured-product reveal">
+          <div class="product-badge">Popular</div>
+          <div class="product-illustration meal-box">♻</div>
+          <h3>LoopBox Meal</h3>
+          <p>For takeaway food, campus meals, and daily student orders.</p>
+          <ul>
+            <li>Durable daily-use box</li>
+            <li>QR return tracking</li>
+            <li>Easy cleaning flow</li>
+          </ul>
+          <button class="btn btn-primary" data-box-type="LoopBox Meal" data-box-id="LBX-2048" data-reuse="37">Preview QR Data</button>
+        </article>
+
+        <article class="product-type-card reveal">
+          <div class="product-badge">Large</div>
+          <div class="product-illustration delivery-box">▣</div>
+          <h3>LoopBox Delivery</h3>
+          <p>For local shop deliveries and larger reusable packaging needs.</p>
+          <ul>
+            <li>Higher capacity</li>
+            <li>Stronger structure</li>
+            <li>Designed for partners</li>
+          </ul>
+          <button class="btn btn-quiet" data-box-type="LoopBox Delivery" data-box-id="LBX-4096" data-reuse="62">Preview QR Data</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="flow">
+      <div class="section-heading light reveal">
+        <span class="section-label">How it works</span>
+        <h2>One loop keeps packaging moving.</h2>
+        <p>Order → Delivery → Deposit → Return → Clean → Reuse</p>
+      </div>
+
+      <div class="flow-grid">
+        <article class="flow-step reveal"><span>1</span><h3>Order</h3><p>A customer orders from a partner café, local shop, or delivery service.</p></article>
+        <article class="flow-step reveal"><span>2</span><h3>Delivery</h3><p>The product arrives in a reusable LoopBox instead of disposable packaging.</p></article>
+        <article class="flow-step reveal"><span>3</span><h3>Deposit</h3><p>A small deposit creates an incentive to return the box responsibly.</p></article>
+        <article class="flow-step reveal"><span>4</span><h3>Return</h3><p>The customer returns the box at a campus point or partner location.</p></article>
+        <article class="flow-step reveal"><span>5</span><h3>Clean</h3><p>The box is cleaned, inspected, and repaired when needed.</p></article>
+        <article class="flow-step reveal"><span>6</span><h3>Reuse</h3><p>The same box goes back into the delivery system for another cycle.</p></article>
+      </div>
+    </section>
+
+    <section class="section users-section">
+      <div class="section-heading reveal">
+        <span class="section-label">Users</span>
+        <h2>Designed for the people who make local delivery work.</h2>
+      </div>
+
+      <div class="card-grid four-columns">
+        <article class="user-card reveal"><span>🎓</span><h3>Students</h3><p>Convenient sustainable packaging for food orders and campus deliveries.</p></article>
+        <article class="user-card reveal"><span>☕</span><h3>Campus cafés</h3><p>A practical way to reduce daily disposable packaging.</p></article>
+        <article class="user-card reveal"><span>🛍️</span><h3>Local shops</h3><p>Reusable packaging for small local orders and pickup systems.</p></article>
+        <article class="user-card reveal"><span>🚲</span><h3>Delivery partners</h3><p>Standardized boxes that are easier to carry, return, clean, and track.</p></article>
+      </div>
+    </section>
+
+    <section class="section impact-section" id="impact">
+      <div class="section-heading reveal">
+        <span class="section-label">Impact measurement</span>
+        <h2>Sustainability becomes stronger when it is measurable.</h2>
+        <p>
+          LoopBox measures reuse cycles, return rates, avoided packaging waste, carbon comparison, repair activity, and end-of-life data.
+        </p>
+      </div>
+
+      <div class="impact-grid">
+        <article class="metric-card reveal"><h3><span class="counter" data-target="500">0</span>+</h3><p>Reuse cycle target per box</p></article>
+        <article class="metric-card reveal"><h3><span class="counter" data-target="70">0</span>%</h3><p>Single-use waste reduction target</p></article>
+        <article class="metric-card reveal"><h3><span class="counter" data-target="90">0</span>%</h3><p>Return rate target</p></article>
+      </div>
+
+      <div class="dashboard reveal">
+        <div class="dashboard-header">
+          <div>
+            <h3>Partner Impact Dashboard</h3>
+            <p>Demo data for sustainability reporting</p>
+          </div>
+          <span>Live concept</span>
+        </div>
+        <div class="dashboard-row"><span>Reuse cycles tracked</span><strong>12,450</strong></div>
+        <div class="dashboard-row"><span>Single-use packages avoided</span><strong>8,700</strong></div>
+        <div class="dashboard-row"><span>Boxes returned on time</span><strong>91%</strong></div>
+        <div class="dashboard-row"><span>Boxes repaired before replacement</span><strong>320</strong></div>
+      </div>
+    </section>
+
+    <section class="section qr-section" id="qr-demo">
+      <div class="section-heading reveal">
+        <span class="section-label">QR tracking demo</span>
+        <h2>Show how one box moves through the circular system.</h2>
+        <p>
+          This interactive demo represents the QR code concept from the LoopBox model. Click the buttons to change the box status and see the reuse data update.
+        </p>
+      </div>
+
+      <div class="qr-demo-grid">
+        <div class="qr-card reveal">
+          <div class="qr-large" aria-label="QR code illustration"></div>
+          <h3 id="qrBoxType">LoopBox Meal</h3>
+          <p>Box ID: <strong id="qrBoxId">LBX-2048</strong></p>
+          <span class="status-pill" id="qrStatus">Returned</span>
+        </div>
+
+        <div class="tracking-panel reveal">
+          <div class="tracking-row"><span>Reuse count</span><strong><span id="qrReuse">37</span> cycles</strong></div>
+          <div class="tracking-row"><span>Single-use packages avoided</span><strong><span id="qrAvoided">37</span></strong></div>
+          <div class="tracking-row"><span>Current location</span><strong id="qrLocation">Campus Return Point A</strong></div>
+          <div class="tracking-row"><span>Next step</span><strong id="qrNextStep">Cleaning and inspection</strong></div>
+
+          <div class="tracking-progress">
+            <span id="qrProgressBar"></span>
+          </div>
+
+          <div class="qr-actions">
+            <button class="btn btn-primary" data-qr-action="return">Scan Return</button>
+            <button class="btn btn-quiet" data-qr-action="clean">Send to Cleaning</button>
+            <button class="btn btn-quiet" data-qr-action="reuse">Send to Reuse</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section comparison-section" id="comparison">
+      <div class="section-heading reveal">
+        <span class="section-label">Impact comparison</span>
+        <h2>LoopBox moves from waste management to waste prevention.</h2>
+        <p>
+          Recycling deals with packaging after it becomes waste. LoopBox is designed to prevent repeated packaging waste through reuse.
+        </p>
+      </div>
+
+      <div class="comparison-grid">
+        <article class="compare-card single-use-card reveal">
+          <span>Traditional delivery</span>
+          <h3>Single-use packaging</h3>
+          <ul>
+            <li>Used once and discarded</li>
+            <li>Repeated material production</li>
+            <li>No clear reuse data</li>
+            <li>Higher long-term waste pressure</li>
+          </ul>
+        </article>
+
+        <article class="compare-card loopbox-compare-card reveal">
+          <span>LoopBox system</span>
+          <h3>Circular reusable packaging</h3>
+          <ul>
+            <li>Returned, cleaned, and reused</li>
+            <li>QR-tracked impact data</li>
+            <li>Deposit encourages return behaviour</li>
+            <li>Repair before replacement</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section business-section" id="model">
+      <div class="section-heading light reveal">
+        <span class="section-label">Business model</span>
+        <h2>A circular system with practical revenue streams.</h2>
+      </div>
+
+      <div class="card-grid three-columns">
+        <article class="business-card reveal"><h3>Shop subscriptions</h3><p>Partner cafés and shops pay a monthly fee to use the LoopBox system.</p></article>
+        <article class="business-card reveal"><h3>Pay-per-use fees</h3><p>Businesses pay a small fee for every delivery made with LoopBox.</p></article>
+        <article class="business-card reveal"><h3>Campus partnerships</h3><p>Universities support LoopBox through sustainability partnership contracts.</p></article>
+        <article class="business-card reveal"><h3>Premium dashboard</h3><p>Partners access detailed reuse, return, and avoided waste reports.</p></article>
+        <article class="business-card reveal"><h3>Lost box fee</h3><p>Replacement fees help cover boxes that are not returned.</p></article>
+        <article class="business-card reveal"><h3>Grants and ESG support</h3><p>Circular economy programs can support early pilot costs.</p></article>
+      </div>
+    </section>
+
+    <section class="section pilot-section" id="pilot">
+      <div class="section-heading reveal">
+        <span class="section-label">Campus pilot plan</span>
+        <h2>Start with one campus, then scale to local delivery communities.</h2>
+        <p>
+          A focused pilot makes LoopBox easier to test, measure, and improve before expanding to more universities and partner shops.
+        </p>
+      </div>
+
+      <div class="pilot-timeline">
+        <article class="pilot-step reveal">
+          <span>Phase 1</span>
+          <h3>Launch with pilot partners</h3>
+          <p>Choose one university area, two cafés, one return station, and a small batch of LoopBoxes.</p>
+        </article>
+
+        <article class="pilot-step reveal">
+          <span>Phase 2</span>
+          <h3>Measure return behaviour</h3>
+          <p>Track return rates, cleaning flow, box loss, reuse cycles, and student feedback.</p>
+        </article>
+
+        <article class="pilot-step reveal">
+          <span>Phase 3</span>
+          <h3>Scale the network</h3>
+          <p>Add more shops, return points, delivery partners, and dashboard reporting for institutions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section calculator-section">
+      <div class="section-heading reveal">
+        <span class="section-label">JavaScript demo</span>
+        <h2>Deposit return calculator</h2>
+        <p>This interactive feature shows how customers receive a refund after returning LoopBox containers.</p>
+      </div>
+
+      <form class="calculator reveal" id="calculatorForm">
+        <label for="boxes">Returned LoopBoxes</label>
+        <input type="number" id="boxes" min="1" placeholder="Example: 5" />
+
+        <label for="deposit">Deposit per box (€)</label>
+        <input type="number" id="deposit" min="1" placeholder="Example: 2" />
+
+        <button class="btn btn-primary" type="submit">Calculate Refund</button>
+        <p id="calculatorResult">Enter values to calculate the total customer refund.</p>
+      </form>
+    </section>
+
+    <section class="section team-section">
+      <div class="section-heading reveal">
+        <span class="section-label">The LoopLab</span>
+        <h2>Project team</h2>
+      </div>
+
+      <div class="card-grid four-columns">
+        <article class="team-card reveal"><h3>Elif</h3><p>Problem & Market Specialist</p><span>Responsibility</span></article>
+        <article class="team-card reveal"><h3>Asli</h3><p>Product & User Experience Specialist</p><span>Circularity</span></article>
+        <article class="team-card reveal"><h3>Afsar</h3><p>Business Model Specialist</p><span>Efficiency</span></article>
+        <article class="team-card reveal"><h3>Dilmurod</h3><p>Finance & Impact Specialist</p><span>Accountability</span></article>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="section-heading reveal">
+        <span class="section-label">FAQ</span>
+        <h2>Questions visitors may ask about LoopBox.</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-question">How does the deposit system work?<span>+</span></button>
+          <div class="faq-answer"><p>Customers pay a small deposit when receiving a LoopBox. When they return it to a campus return point or partner shop, they receive the deposit back.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Where can users return LoopBox?<span>+</span></button>
+          <div class="faq-answer"><p>Users can return boxes at visible campus return stations, partner cafés, or local shop return points.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How is each box cleaned?<span>+</span></button>
+          <div class="faq-answer"><p>Returned boxes are cleaned, inspected, and repaired when needed before they go back into the delivery cycle.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What happens if a box is lost?<span>+</span></button>
+          <div class="faq-answer"><p>If a box is not returned, a lost box fee can help cover replacement costs and protect the system from losses.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How does QR tracking measure impact?<span>+</span></button>
+          <div class="faq-answer"><p>The QR code links each box to reuse cycles, return status, cleaning steps, and avoided single-use packaging data.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-card reveal">
+        <span class="section-label">Start small. Scale circular.</span>
+        <h2>Join the circular packaging movement.</h2>
+        <p>
+          Partner with LoopBox to reduce single-use packaging, create measurable impact, and make reuse part of everyday delivery.
+        </p>
+        <form class="pilot-form" id="pilotForm">
+          <input type="text" id="partnerName" placeholder="Your name or team name" />
+          <select id="partnerType">
+            <option value="">Choose partner type</option>
+            <option>University</option>
+            <option>Campus café</option>
+            <option>Local shop</option>
+            <option>Delivery partner</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Prepare Pilot Request</button>
+          <p id="pilotMessage">This demo form shows how a partner request could work.</p>
+        </form>
+
+        <div class="hero-buttons center-buttons">
+          <a class="btn btn-secondary" href="#home">Back to Top</a>
+          <button class="btn btn-secondary" type="button" id="copyLinkButton">Copy Website Link</button>
+        </div>
+        <p class="copy-message" id="copyLinkMessage">After deployment, this button copies your live HTTPS link.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 LoopBox by The LoopLab. Packaging that comes back. Impact that moves forward.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
